@@ -1,0 +1,148 @@
+/* ==========================================================================
+   ChargeSync design tokens (single source of truth)
+   Eco-Tech theme: light-first, emerald accents, green/amber/red status colours.
+   Colours are stored as RGB channels so Tailwind can apply opacity.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ---- Brand palette (RGB channels) — Eco-Tech emerald ----
+     Token names are kept from the original build (cyan/blue) so every
+     existing component re-themes automatically:
+       "cyan" = primary emerald #10B981, "blue" = deep emerald accents. */
+  --rgb-canvas: 248 250 252; /* #F8FAFC page background */
+  --rgb-surface: 255 255 255; /* #FFFFFF cards */
+  --rgb-ink: 17 38 31; /* #11261F forest charcoal text */
+  --rgb-ink-soft: 55 79 70; /* secondary text */
+  --rgb-ink-muted: 88 108 100; /* tertiary text, AA on white and canvas */
+  --rgb-line: 226 232 240; /* #E2E8F0 default border */
+  --rgb-line-strong: 203 213 225; /* #CBD5E1 */
+
+  --rgb-cyan: 16 185 129; /* #10B981 primary emerald */
+  --rgb-cyan-tint: 209 250 229; /* #D1FAE5 light green */
+  --rgb-blue: 5 150 105; /* #059669 accent / focus */
+  --rgb-blue-strong: 4 120 87; /* #047857 button fill: white text reaches AA */
+  --rgb-blue-ink: 6 95 70; /* #065F46 link / text green */
+  --rgb-blue-tint: 236 253 245; /* #ECFDF5 hover / selected */
+  --rgb-forest: 6 78 59; /* #064E3B dark green */
+
+  /* ---- Status palette ----
+     Base colours are for fills, icons and charts.
+     "-ink" variants are darker and used for text on tinted backgrounds. */
+  --rgb-success: 16 185 129; /* #10B981 available / valid */
+  --rgb-success-ink: 4 120 87;
+  --rgb-success-tint: 209 250 229;
+  --rgb-warning: 245 158 11; /* #F59E0B occupied / warning */
+  --rgb-warning-ink: 146 64 14;
+  --rgb-warning-tint: 254 243 199;
+  --rgb-critical: 239 68 68; /* #EF4444 fault / flagged */
+  --rgb-critical-ink: 185 28 28;
+  --rgb-critical-tint: 254 226 226;
+  --rgb-booked: 37 99 235; /* #2563EB booked slots */
+  --rgb-booked-tint: 219 234 254;
+
+  /* ---- Resolved colour tokens for plain CSS ---- */
+  --color-canvas: rgb(var(--rgb-canvas));
+  --color-surface: rgb(var(--rgb-surface));
+  --color-ink: rgb(var(--rgb-ink));
+  --color-ink-soft: rgb(var(--rgb-ink-soft));
+  --color-ink-muted: rgb(var(--rgb-ink-muted));
+  --color-line: rgb(var(--rgb-line));
+  --color-line-strong: rgb(var(--rgb-line-strong));
+  --color-cyan: rgb(var(--rgb-cyan));
+  --color-cyan-tint: rgb(var(--rgb-cyan-tint));
+  --color-blue: rgb(var(--rgb-blue));
+  --color-blue-strong: rgb(var(--rgb-blue-strong));
+  --color-blue-ink: rgb(var(--rgb-blue-ink));
+  --color-blue-tint: rgb(var(--rgb-blue-tint));
+  --color-success: rgb(var(--rgb-success));
+  --color-success-ink: rgb(var(--rgb-success-ink));
+  --color-success-tint: rgb(var(--rgb-success-tint));
+  --color-warning: rgb(var(--rgb-warning));
+  --color-warning-ink: rgb(var(--rgb-warning-ink));
+  --color-warning-tint: rgb(var(--rgb-warning-tint));
+  --color-critical: rgb(var(--rgb-critical));
+  --color-critical-ink: rgb(var(--rgb-critical-ink));
+  --color-critical-tint: rgb(var(--rgb-critical-tint));
+  --color-forest: rgb(var(--rgb-forest));
+  --color-booked: rgb(var(--rgb-booked));
+
+  --gradient-brand: linear-gradient(135deg, var(--color-cyan), var(--color-blue-strong));
+  --focus-ring: var(--color-blue);
+
+  /* ---- Typography ---- */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.5rem;
+
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.55;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ---- Spacing (4px base) ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* ---- Radius ---- */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+  --radius-full: 9999px;
+
+  /* ---- Borders ---- */
+  --border-width: 1px;
+  --border-default: var(--border-width) solid var(--color-line);
+  --border-strong: var(--border-width) solid var(--color-line-strong);
+
+  /* ---- Shadows (restrained) ---- */
+  --shadow-card: 0 1px 2px rgb(var(--rgb-ink) / 0.04),
+    0 4px 14px rgb(var(--rgb-ink) / 0.05);
+  --shadow-raised: 0 8px 24px rgb(var(--rgb-ink) / 0.09);
+  --shadow-overlay: 0 12px 32px rgb(var(--rgb-ink) / 0.16);
+  /* Subtle glow: only for selected key metrics, active controls, highlights */
+  --glow-cyan: 0 0 0 1px rgb(var(--rgb-cyan) / 0.35),
+    0 0 14px rgb(var(--rgb-cyan) / 0.22);
+
+  /* ---- Layout ---- */
+  --page-max-width: 80rem;
+  --page-gutter: var(--space-4);
+  --sidebar-width: 16rem;
+  --topbar-height: 3.5rem;
+  --touch-target: 2.75rem;
+
+  /* ---- Motion (short, purposeful) ---- */
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---- Stacking ---- */
+  --z-sticky: 20;
+  --z-overlay: 30;
+  --z-drawer: 40;
+  --z-toast: 50;
+}

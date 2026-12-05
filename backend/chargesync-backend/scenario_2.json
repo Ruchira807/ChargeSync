@@ -1,0 +1,73 @@
+
+{
+  "scenario_name": "High Apartment Evening Load",
+  "site": {
+    "feeder_limit_kw": 30,
+    "building_load_kw": 20,
+    "safety_reserve_kw": 2,
+    "interval_minutes": 15,
+    "charging_efficiency": 1.0
+  },
+  "evs": [
+    {
+      "ev_id": "EV-A",
+      "user_id": "USER-A",
+      "charger_id": "CH-01",
+      "battery_capacity_kwh": 40,
+      "current_soc": 30,
+      "target_soc": 60,
+      "max_power_kw": 7,
+      "departure_after_hours": 2,
+      "trust_score": 0.5,
+      "waiting_hours": 0.5
+    },
+    {
+      "ev_id": "EV-B",
+      "user_id": "USER-B",
+      "charger_id": "CH-02",
+      "battery_capacity_kwh": 40,
+      "current_soc": 40,
+      "target_soc": 60,
+      "max_power_kw": 7,
+      "departure_after_hours": 4,
+      "trust_score": 0.8,
+      "waiting_hours": 0.75
+    },
+    {
+      "ev_id": "EV-C",
+      "user_id": "USER-C",
+      "charger_id": "CH-03",
+      "battery_capacity_kwh": 60,
+      "current_soc": 35,
+      "target_soc": 60,
+      "max_power_kw": 11,
+      "departure_after_hours": 5,
+      "trust_score": 0.6,
+      "waiting_hours": 0.5
+    },
+    {
+      "ev_id": "EV-D",
+      "user_id": "USER-D",
+      "charger_id": "CH-04",
+      "battery_capacity_kwh": 30,
+      "current_soc": 20,
+      "target_soc": 80,
+      "max_power_kw": 7,
+      "departure_after_hours": 1,
+      "trust_score": 0.5,
+      "waiting_hours": 1
+    },
+    {
+      "ev_id": "EV-E",
+      "user_id": "USER-E",
+      "charger_id": "CH-05",
+      "battery_capacity_kwh": 50,
+      "current_soc": 40,
+      "target_soc": 70,
+      "max_power_kw": 7,
+      "departure_after_hours": 3,
+      "trust_score": 0.9,
+      "waiting_hours": 0.25
+    }
+  ]
+}

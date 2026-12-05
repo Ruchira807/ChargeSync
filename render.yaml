@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: chargesync-backend
+    runtime: python
+    plan: free
+    rootDir: backend/chargesync-backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: CHARGESYNC_ENV
+        value: production
+      - key: CHARGESYNC_DATABASE_URL
+        fromDatabase:
+          name: chargesync-db
+          property: connectionString
+      - key: CHARGESYNC_CORS_ORIGINS
+        value: http://localhost:5173,http://localhost:3000
+      - key: CHARGESYNC_CORS_ORIGIN_REGEX
+        value: https://.*\.vercel\.app
+
+databases:
+  - name: chargesync-db
+    plan: free

@@ -1,0 +1,49 @@
+
+{
+  "scenario_name": "Normal Apartment Evening Load",
+  "site": {
+    "feeder_limit_kw": 30,
+    "building_load_kw": 12,
+    "safety_reserve_kw": 2,
+    "interval_minutes": 15,
+    "charging_efficiency": 1.0
+  },
+  "evs": [
+    {
+      "ev_id": "EV-A",
+      "user_id": "USER-A",
+      "charger_id": "CH-01",
+      "battery_capacity_kwh": 40,
+      "current_soc": 30,
+      "target_soc": 60,
+      "max_power_kw": 7,
+      "departure_after_hours": 2,
+      "trust_score": 0.5,
+      "waiting_hours": 0.5
+    },
+    {
+      "ev_id": "EV-B",
+      "user_id": "USER-B",
+      "charger_id": "CH-02",
+      "battery_capacity_kwh": 40,
+      "current_soc": 40,
+      "target_soc": 60,
+      "max_power_kw": 7,
+      "departure_after_hours": 4,
+      "trust_score": 0.8,
+      "waiting_hours": 0.75
+    },
+    {
+      "ev_id": "EV-C",
+      "user_id": "USER-C",
+      "charger_id": "CH-03",
+      "battery_capacity_kwh": 60,
+      "current_soc": 35,
+      "target_soc": 60,
+      "max_power_kw": 11,
+      "departure_after_hours": 5,
+      "trust_score": 0.6,
+      "waiting_hours": 0.5
+    }
+  ]
+}
